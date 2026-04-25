@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor List</title>
+
+    <style>
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+        th,td{
+            border:1px solid gray;
+            padding:8px;
+            text-align:center;
+        }
+        img{
+            width:70px;
+            height:70px;
+            border-radius:50%;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Doctor Management</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Avatar</th>
+        <th>Name</th>
+        <th>Specialty</th>
+        <th>Experience</th>
+        <th>Phone</th>
+        <th>Address</th>
+    </tr>
+
+    <tr th:each="d : ${doctors}">
+        <td th:text="${d.id}"></td>
+        <td>
+            <img th:src="@{/images/{img}(img=${d.avatar})}">
+        </td>
+        <td th:text="${d.doctorName}"></td>
+        <td th:text="${d.specialty}"></td>
+        <td th:text="${d.yearsOfExperience} + ' years'"></td>
+        <td th:text="${d.phone}"></td>
+        <td th:text="${d.address}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>
